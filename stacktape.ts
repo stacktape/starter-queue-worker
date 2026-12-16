@@ -1,23 +1,23 @@
 import {
   HttpApiGateway,
   HttpApiIntegration,
+  JsBundleLambdaPackaging,
   LambdaFunction,
   SqsIntegration,
   SqsQueue,
-  StacktapeLambdaBuildpackPackaging,
-  defineConfig
+  defineConfig,
 } from 'stacktape';
 
 export default defineConfig(() => {
   const apiGateway = new HttpApiGateway({
     cors: {
-      enabled: true
-    }
+      enabled: true,
+    },
   });
   const jobQueue = new SqsQueue({});
   const enqueueJob = new LambdaFunction({
-    packaging: new StacktapeLambdaBuildpackPackaging({
-      entryfilePath: './src/enqueue.ts'
+    packaging: new JsBundleLambdaPackaging({
+      entryfilePath: './src/enqueue.ts',
     }),
     memory: 512,
     connectTo: [jobQueue],
@@ -25,25 +25,25 @@ export default defineConfig(() => {
       new HttpApiIntegration({
         httpApiGatewayName: 'apiGateway',
         path: '/enqueue',
-        method: 'POST'
-      })
-    ]
+        method: 'POST',
+      }),
+    ],
   });
   const processJob = new LambdaFunction({
-    packaging: new StacktapeLambdaBuildpackPackaging({
-      entryfilePath: './src/process.ts'
+    packaging: new JsBundleLambdaPackaging({
+      entryfilePath: './src/process.ts',
     }),
     memory: 512,
     timeout: 30,
     events: [
       new SqsIntegration({
         sqsQueueName: 'jobQueue',
-        batchSize: 10
-      })
-    ]
+        batchSize: 10,
+      }),
+    ],
   });
 
   return {
-    resources: { apiGateway, jobQueue, enqueueJob, processJob }
+    resources: { apiGateway, jobQueue, enqueueJob, processJob },
   };
 });

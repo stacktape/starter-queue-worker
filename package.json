@@ -11,6 +11,6 @@
     "@aws-sdk/client-sqs": "^3.750.0"
   },
   "devDependencies": {
-    "stacktape": "^3.4.0"
+    "stacktape": "^4.0.0-0"
   }
 }

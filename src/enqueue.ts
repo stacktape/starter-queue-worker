@@ -13,22 +13,22 @@ const handler = async (event: { body: string }) => {
         MessageBody: JSON.stringify({
           type: body.type || 'default',
           payload: body.payload || {},
-          enqueuedAt: new Date().toISOString()
-        })
-      })
+          enqueuedAt: new Date().toISOString(),
+        }),
+      }),
     );
 
     return {
       statusCode: 200,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Job enqueued successfully' })
+      body: JSON.stringify({ message: 'Job enqueued successfully' }),
     };
   } catch (error: any) {
     console.error('Failed to enqueue job:', error);
     return {
       statusCode: 500,
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: 'Failed to enqueue job', error: error.message })
+      body: JSON.stringify({ message: 'Failed to enqueue job', error: error.message }),
     };
   }
 };
